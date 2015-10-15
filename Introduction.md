@@ -40,8 +40,6 @@ NAM4J supports state migration through serialization. Both **FunctionalModule** 
 
 For example, when a peer wants to start the execution of a Service, ServiceRunnable’s start method is called. If after some time the peer wants to migrate the execution to another peer, it calls ServiceRunnable’s saveState and suspend methods. Then all necessary items are migrated with the state.
 
-_Listing 1: Service execution starting and suspension_
-
     Service s = new MyService();
     MyFunctionalModule fm = new MyFunctionalModule(myNam); // FM to which the Service has to be bound
     s.setFunctionalModule(fm);
@@ -50,11 +48,11 @@ _Listing 1: Service execution starting and suspension_
     s.getServiceRunnable().saveState();
     s.getServiceRunnable().suspend();
 
+_Listing 1: Service execution starting and suspension_
+
 The receiving peer adds all items to the class path, binds the Service to the proper FM and calls **ServiceRunnable**'s **restoreState** and **resume** methods. Such methods do all the work related to the state deserialization, creation of the new thread and execution recovering. Note that when the execution restarts, the run method starts from the beginning, so state recovery only works if the programmer keeps the definitions of all variables whose state has to be saved outside of such a method or properly overrides the Runnable’s restoreState method.
 
 Continue the tutorial for a detailed explanation on how to develop FMs, Services and leverage NAM4J's MCC support through code and state offloading.
-
-_Listing 2: Resuming a Service execution_
 
     Service s = (Service) deserializedState;
     SAXHandler infoFmHandler = MobilityUtils.parseXMLFile(functionalModuleId, this.nam);
@@ -67,7 +65,7 @@ _Listing 2: Resuming a Service execution_
     s.getServiceRunnable().restoreState();
     s.getServiceRunnable().resume();
 
-_Listing 3: example of a XML info file_
+_Listing 2: Resuming a Service execution_
 
     <?xml version="1.0" encoding="UTF-8"?>
     <lib>
@@ -119,6 +117,8 @@ _Listing 3: example of a XML info file_
     		<camera>false</camera>
     	</requirements>
     </lib>
+
+_Listing 3: example of a XML info file_
 
 ## Mobility actions
 
