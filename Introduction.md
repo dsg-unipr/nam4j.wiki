@@ -1,9 +1,16 @@
+**NAM4J** middleware is a Java implementation of **Networked Autonomic Machine (NAM)** framework. Such a system aims at the convergence between Mobile Cloud Computing and Autonomic Computing.
+The project is carried on as a collaboration between the Distributed Systems Group of the University of Parma and the IMT Institute for Advanced Studies of Lucca.
+
+Before starting using NAM4J, you should read about NAM framework to fully understand what it can do. Please refer to one of our research papers, such as [this](http://www.sciencedirect.com/science/article/pii/S1569190X15000799) or [this](http://dsg.ce.unipr.it/userfiles/file/publications/2014/paper4PAD2014.pdf). Consider that the middleware is consistently improved, so information related to it provided by papers are outdated. Therefore, refer to the papers for NAM, and to the Git wiki for NAM4J.
+
+## NAM Overview
+
 In a NAM network, each device can host one or more NAMs. Roughly, a NAM is a container of data and computational entities. More specifically, a NAM includes Functional Modules (FMs) each including Services. A Service is the actual computation performer and a FM is a mere Service aggregator. For example, you can think of a face detection FM whose Services implement different techniques. The NAM can access Services through the FM to which they are bound.
 FMs and Services can be offloaded through NAM peers in a network for several reasons, being performance improvement and battery preservation the main ones.
 
 Before starting coding hints, a few features of NAM4J are reported. For a comprehensive description please check our most recent [paper](http://www.sciencedirect.com/science/article/pii/S1569190X15000799). In the following, only the main aspects related to Mobile Cloud Computing (MCC) are described.
 
-### NAM4J migration for MCC applications
+## NAM4J migration for MCC applications
 
 In a NAM network peers have a list of **it.unipr.ce.dsg.nam4j.impl.mobility.utils.ConversationItem** objects, each representing a mobility action occurring between peers. Such an object includes a unique random key and is used to store data regarding the action, such as its type (COPY, MIGRATION, OFFLOAD, GO or BACK), the id of the item to be transferred, the contact address of the partner peer and its platform, and more. Such an object is necessary in that each action is composed of asynchronous messages exchanged based on a protocol that allows nodes to request all missing dependencies for the item that has to be migrated, the item itself and possibly its state. Thus, each peer can hold multiple conversations with different peers at the same time.
 
