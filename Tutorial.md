@@ -433,52 +433,52 @@ To run the demonstration you can use ant: 
 
 * run the server with _ant run_ command and paste the client's contact address.
 
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<project basedir="." default="build" name="nam4j">
-    <property environment="env"/>
-    <property name="debuglevel" value="source,lines,vars"/>
-    <property name="target" value="1.7"/>
-    <property name="source" value="1.7"/>
-    <path id="classpath">
-        <pathelement location="lib/sip2peer/sip.jar"/>
-        <pathelement location="lib/sip2peer/server.jar"/>
-        <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
-        <pathelement location="lib/gson.jar"/>
-        <pathelement location="lib/nam4j.jar"/>
-        <pathelement location="lib/server.jar"/>
-        <pathelement location="repository/MyFunctionalModule.jar"/>
-        <pathelement location="repository/EightQueensProblemService.jar"/>
-    </path>
-    <target name="run">
-        <java classname="it.unipr.ce.dsg.examples.mobility.MyNam" failonerror="true" fork="yes">
-            <arg line="config/peer.cfg repository/"/>
-            <classpath refid="classpath"/>
-        </java>
-    </target>
-</project>
+    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <project basedir="." default="build" name="nam4j">
+        <property environment="env"/>
+        <property name="debuglevel" value="source,lines,vars"/>
+        <property name="target" value="1.7"/>
+        <property name="source" value="1.7"/>
+        <path id="classpath">
+            <pathelement location="lib/sip2peer/sip.jar"/>
+            <pathelement location="lib/sip2peer/server.jar"/>
+            <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
+            <pathelement location="lib/gson.jar"/>
+            <pathelement location="lib/nam4j.jar"/>
+            <pathelement location="lib/server.jar"/>
+            <pathelement location="repository/MyFunctionalModule.jar"/>
+            <pathelement location="repository/EightQueensProblemService.jar"/>
+        </path>
+        <target name="run">
+            <java classname="it.unipr.ce.dsg.examples.mobility.MyNam" failonerror="true" fork="yes">
+                <arg line="config/peer.cfg repository/"/>
+                <classpath refid="classpath"/>
+            </java>
+        </target>
+    </project>
 
 _Listing 10: a sample ant build.xml file for the server NAM_
 
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<project basedir="." default="build" name="nam4j">
-    <property environment="env"/>
-    <property name="debuglevel" value="source,lines,vars"/>
-    <property name="target" value="1.7"/>
-    <property name="source" value="1.7"/>
-    <path id="classpath">
-        <pathelement location="lib/sip2peer/sip.jar"/>
-        <pathelement location="lib/sip2peer/server.jar"/>
-        <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
-        <pathelement location="lib/gson.jar"/>
-        <pathelement location="lib/nam4j.jar"/>
-        <pathelement location="lib/client.jar"/>
-    </path>
-    <target name="run">
-        <java classname="it.unipr.ce.dsg.examples.mobility.MyNamClient" failonerror="true" fork="yes">
-            <arg line="config/peer.cfg repository/"/>
-            <classpath refid="classpath"/>
-        </java>
-    </target>
-</project>
+    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <project basedir="." default="build" name="nam4j">
+        <property environment="env"/>
+        <property name="debuglevel" value="source,lines,vars"/>
+        <property name="target" value="1.7"/>
+        <property name="source" value="1.7"/>
+        <path id="classpath">
+            <pathelement location="lib/sip2peer/sip.jar"/>
+            <pathelement location="lib/sip2peer/server.jar"/>
+            <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
+            <pathelement location="lib/gson.jar"/>
+            <pathelement location="lib/nam4j.jar"/>
+            <pathelement location="lib/client.jar"/>
+        </path>
+        <target name="run">
+            <java classname="it.unipr.ce.dsg.examples.mobility.MyNamClient" failonerror="true" fork="yes">
+                <arg line="config/peer.cfg repository/"/>
+                <classpath refid="classpath"/>
+            </java>
+        </target>
+    </project>
 
 _Listing 11: a sample ant build.xml file for the client NAM_
