@@ -1,4 +1,4 @@
-**NAM4J** middleware is a Java implementation of **Networked Autonomic Machine (NAM)** framework. Such a system aims at the convergence between Mobile Cloud Computing and Autonomic Computing.
+**NAM4J** middleware is a Java implementation of **Networked Autonomic Machine (NAM)** framework. Such a system aims at the convergence between **Mobile Cloud Computing** and **Autonomic Computing**.
 The project is carried on as a collaboration between the Distributed Systems Group of the University of Parma and the IMT Institute for Advanced Studies of Lucca.
 
 Before starting using NAM4J, you should read about NAM framework to fully understand what it can do. Please refer to one of our research papers, such as [this](http://www.sciencedirect.com/science/article/pii/S1569190X15000799) or [this](http://dsg.ce.unipr.it/userfiles/file/publications/2014/paper4PAD2014.pdf). Consider that the middleware is consistently improved, so information related to it provided by papers are outdated. Therefore, refer to the papers for NAM, and to the Git wiki for NAM4J.
