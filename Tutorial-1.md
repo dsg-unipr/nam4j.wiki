@@ -1,4 +1,4 @@
-For examples on how to code using nam4j you can refer to it.unipr.ce.dsg.examples.migration package. The tutorial describes how to create a NAM and add a very simple FM and Service whose code is included in such a package.
+For examples on how to code using NAM4J you can refer to **it.unipr.ce.dsg.examples.migration** package. This tutorial describes how to create a NAM and add a very simple FM and Service whose code is included in such a package.
 
 Start by creating a new Java project, copy nam4j jar to the lib directory and add it to the class path.
 
