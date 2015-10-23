@@ -433,6 +433,8 @@ To run the demonstration you can use ant: 
 
 * run the server with _ant run_ command and paste the client's contact address.
 
+In the following are 2 examples of ant files for the server and client respectively.
+
     <?xml version="1.0" encoding="UTF-8" standalone="no"?>
     <project basedir="." default="build" name="nam4j">
         <property environment="env"/>
