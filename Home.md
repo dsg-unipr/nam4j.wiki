@@ -1,1 +1,9 @@
-Welcome to the NAM4J wiki!
+Mobile Cloud Computing (MCC) is an emerging paradigm to transparently provide support for demanding tasks on resource-constrained mobile devices by relying on the integration with remote cloud services. The Networked Autonomic Machine (NAM) framework is a tool that supports and facilitates the design of networks of hardware and software autonomic entities, providing or consuming services or resources. Such a framework can be applied in particular to MCC scenarios.
+
+## NAM Basics
+
+A system of NAMs is a loosely connected network of hardware/software entities, which provide or consume services. In a NAM network, each device can host one or more NAMs. Roughly, a NAM is a container of data and computational entities. A NAM is represented as a tuple nam=⟨nid,R,F,P⟩, where nid is the NAM identifier, R is a set of physical resources, F = {f1,...,fm} is a set of functional modules, and P is a set of NAM (self-management) policies. Resources are, for example, CPU cycles, storage space, network interfaces, etc.
+
+A **functional module** is a specialized module represented as a tuple f = ⟨fid,S,Pf,D,T ⟩, where fid is the functional module identifier, S is a set of bindings from service names to methods of f implementing them, Pf is a tuple containing functional policies of the module (i.e., policies that define module-specific actions to be taken when particular conditions hold), D is a set of data available to the module, and T is a set of threads currently run by the module itself.
+
+A **service** is an entry point for a functional module, which has the role of aggregating functions and data to provide computational tasks. In other words, functions hosted by functional modules are accessed by other (local or remote) functional modules via services. To this purpose, when a functional module receives a service request, it identifies (via bindings in S) the corresponding local/remote method and subsequently creates a thread implementing it.
