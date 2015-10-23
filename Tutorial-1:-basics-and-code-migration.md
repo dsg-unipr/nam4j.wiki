@@ -11,7 +11,7 @@ public class MyNam extends NetworkedAutonomicMachine {
         super(migrationStorePath, Platform.DESKTOP);
 
         // Random key
-        Key key = new Key((new Random().nextInt()) + “");
+        Key key = new Key((new Random().nextInt()) + "");
 
         Random ran = new Random();
 
@@ -346,7 +346,7 @@ public class MyNamClient extends NetworkedAutonomicMachine {
         super(migrationStorePath, Platform.DESKTOP);
 
         // Random key
-        Key key = new Key((new Random().nextInt()) + “");
+        Key key = new Key((new Random().nextInt()) + "");
 
         Random ran = new Random();
 
