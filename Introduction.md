@@ -59,7 +59,7 @@ _Listing 1: Service execution starting and suspension_
 
 The receiving peer adds all items to the class path, binds the Service to the proper FM and calls **ServiceRunnable**'s **restoreState** and **resume** methods. Such methods do all the work related to the state deserialization, creation of the new thread and execution recovering. Note that when the execution restarts, the run method starts from the beginning, so state recovery only works if the programmer keeps the definitions of all variables whose state has to be saved outside of such a method or properly overrides the Runnable’s restoreState method.
 
-Continue the tutorial for a detailed explanation on how to develop FMs, Services and leverage NAM4J's MCC support through code and state offloading.
+Check tutorial 1 for a detailed explanation on how to develop FMs, Services and leverage NAM4J's MCC support through code and state offloading.
 
     Service s = (Service) deserializedState;
     SAXHandler infoFmHandler = MobilityUtils.parseXMLFile(functionalModuleId, this.nam);
