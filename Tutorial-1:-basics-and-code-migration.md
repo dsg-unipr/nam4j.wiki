@@ -4,45 +4,47 @@ Start by creating a new Java project, copy nam4j jar to the lib directory and ad
 
 Create a new class which extends **NetworkedAutonomicMachine**. **NAM** nodes use **[Sip2Peer](http://dsg.ce.unipr.it/?q=node/41)** library to manage communication. To this purpose, the constructor of the class defines an object of a Sip2Peer peer provided by nam4j through **MccNamPeer** class which extends the abstract **NamPeer** class which extends the abstract Sip2Peer Peer class. While **NamPeer** class provides general-purpose methods and attributes to manage the presence of the peer in a network, **MccNamPeer** extends it by adding features necessary to MCC applications, so you must extend the latter. **Sip2Peer** **Peer** class requires a unique key to identify the node in a network and a port to listen for incoming messages. Add code in your class' constructor to randomly generate such variables.
 
-    public class MyNam extends NetworkedAutonomicMachine {
-        private MccNamPeer peer;
-        public MyNam(String migrationStorePath, String pathConfig) {
-            super(migrationStorePath, Platform.DESKTOP);
-            
-            // Random key
-            Key key = new Key((new Random().nextInt()) + “");
-            
-            Random ran = new Random();
-            
-            // Random port
-            int port = 1024 + ran.nextInt(9999 - 1024);
-        
-            // Setting the id of the nam for logging purposes
-            this.setId("MyNam");
-            
-            setPeer(new MccNamPeer(pathConfig, key.toString(), key.toString(), port, this));
-            
-            init();
+```java
+public class MyNam extends NetworkedAutonomicMachine {
+    private MccNamPeer peer;
+    public MyNam(String migrationStorePath, String pathConfig) {
+        super(migrationStorePath, Platform.DESKTOP);
+
+        // Random key
+        Key key = new Key((new Random().nextInt()) + “");
+
+        Random ran = new Random();
+
+        // Random port
+        int port = 1024 + ran.nextInt(9999 - 1024);
+
+        // Setting the id of the nam for logging purposes
+        this.setId("MyNam");
+
+        setPeer(new MccNamPeer(pathConfig, key.toString(), key.toString(), port, this));
+
+        init();
+    }
+
+    private void init() {}
+
+    public MccNamPeer getPeer() {
+        return peer;
         }
-        
-        private void init() {}
-        
-        public MccNamPeer getPeer() {
-            return peer;
-        }
-        
-        public void setPeer(MccNamPeer peer) {
-            this.peer = peer;
-        }
-        
-        public static void main(String[] args) {
-            if (args.length != 2) {
-                System.out.println("Provide 2 params, the config file path and where to store received items");
-            } else {
-                S2PMigrationTestNam s2PMigrationTestNam = new S2PMigrationTestNam(args[1], args[0]);
-            }
+
+    public void setPeer(MccNamPeer peer) {
+        this.peer = peer;
+    }
+
+    public static void main(String[] args) {
+        if (args.length != 2) {
+            System.out.println("Provide 2 params, the config file path and where to store received items");
+        } else {
+            S2PMigrationTestNam s2PMigrationTestNam = new S2PMigrationTestNam(args[1], args[0]);
         }
     }
+}
+```
 
 _Listing 1: a basic yet fully-functional NAM peer_
 
@@ -54,41 +56,43 @@ Add a main method that allows the user to insert 2 parameters:
 
 Also notice that the **NetworkedAutonomicMachine** constructor (executed through _super_ calling) requires the path where to store received files and a **Platform** object describing the NAM's type as parameters. Use **Platform.DESKTOP** for desktop nodes and **Platform.ANDROID** for mobile nodes. **Platform** is an _enum_ defined in the **NetworkedAutonomicMachine** class.
 
-    public class MyFunctionalModule extends FunctionalModule implements Serializable {
-        
-        private static final long serialVersionUID = -5131949252622985694L;
-        private FunctionalModuleRunnable functionalModuleRunnable = null;
-        
-        public MyFunctionalModule(NetworkedAutonomicMachine nam) {
-            super(nam);
-            this.setId("myfm");
-            this.setName("MyFunctionalModule");
-            
-            System.out.println("\nI am " + this.getId() + " and I own to " + nam.getId());
-            
-            // Creating the thread executing the FM code
-            functionalModuleRunnable = new FunctionalModuleRunnableImplementation();
-        }
-        
-        @Override
-        public FunctionalModuleRunnable getFunctionalModuleRunnable() {
-            return this.functionalModuleRunnable;
-        }
-        
-        @Override
-        public void addConsumableService(String id, IService service) {}
-        
-        @Override
-        public void addProvidedService(String id, IService service) {}
-        
-        public class FunctionalModuleRunnableImplementation extends FunctionalModuleRunnable {
-            
-            public FunctionalModuleRunnableImplementation() {}
+```java
+public class MyFunctionalModule extends FunctionalModule implements Serializable {
 
-            @Override
-            public void run() {}
-        }
+    private static final long serialVersionUID = -5131949252622985694L;
+    private FunctionalModuleRunnable functionalModuleRunnable = null;
+
+    public MyFunctionalModule(NetworkedAutonomicMachine nam) {
+        super(nam);
+        this.setId("myfm");
+        this.setName("MyFunctionalModule");
+
+        System.out.println("\nI am " + this.getId() + " and I own to " + nam.getId());
+ 
+        // Creating the thread executing the FM code
+        functionalModuleRunnable = new FunctionalModuleRunnableImplementation();
     }
+
+    @Override
+    public FunctionalModuleRunnable getFunctionalModuleRunnable() {
+        return this.functionalModuleRunnable;
+    }
+
+    @Override
+    public void addConsumableService(String id, IService service) {}
+
+    @Override
+    public void addProvidedService(String id, IService service) {}
+
+    public class FunctionalModuleRunnableImplementation extends FunctionalModuleRunnable {
+
+        public FunctionalModuleRunnableImplementation() {}
+
+        @Override
+        public void run() {}
+    }
+}
+```
 
 _Listing 2: a basic FM_
 
@@ -99,22 +103,24 @@ Create a new class extending **FunctionalModule** and implementing Serializable.
 
 Now we need to define the FM info file which will be used by the NAM node to retrieve all information about it. Create a XML file whose name is the name of the class: _MyFunctionalModule.xml_, and place it in the repository folder. Set the complete main class name to match the package name you specified when creating the class - see listing 3.
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <lib>
-        <info>
-            <!-- Library id -->
-            <id>MyFunctionalModule</id>
-            
-            <!-- Library version -->
-            <version>1.0</version>
-            
-            <!-- Library type -->
-            <type>FM</type>
-            
-            <!-- Complete name of the library's main class -->
-            <main>com.example.MyFunctionalModule</main>
-        </info>
-    </lib>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<lib>
+    <info>
+        <!-- Library id -->
+        <id>MyFunctionalModule</id>
+
+        <!-- Library version -->
+        <version>1.0</version>
+
+        <!-- Library type -->
+        <type>FM</type>
+
+        <!-- Complete name of the library's main class -->
+        <main>com.example.MyFunctionalModule</main>
+    </info>
+</lib>
+```
 
 _Listing 3: the FM info file_
 
@@ -124,113 +130,117 @@ To develop a simple yet interesting example of a **Service** whose state can be 
 
 Start by creating a new class extending **Service** and implementing **Serializable** - see listing 4. The result is very similar to listing 3. Notice that Service’s constructor - executed through _super_ - does not take any parameter and thus requires a later specification of the **FunctionalModule** to which the **Service** is bound. As for the **FunctionalModule** class, a constructor taking a FM reference is also provided.
 
-    public class EightQueensProblemService extends Service implements Serializable {
-        
-        private static final long serialVersionUID = -5870168538989313837L;
-        private ServiceRunnableImplementation serviceRunnableImplementation = null;
-        
-        public EightQueensProblemService() {
-            super();
-            this.setId("8QueensProblemService");
-            this.setName("8QueensProblemService");
-            
-            // Creating the thread executing the Service code
-            serviceRunnableImplementation = new ServiceRunnableImplementation();
-        }
-        
-        @Override
-        public ServiceRunnableImplementation getServiceRunnable() {
-            return this.serviceRunnableImplementation;
-        }
-        
-        public class ServiceRunnableImplementation extends ServiceRunnable {
-        
-            public ServiceRunnableImplementation() {}
-            
-            @Override
-            public void run() {}
-        }
+```java
+public class EightQueensProblemService extends Service implements Serializable {
+
+    private static final long serialVersionUID = -5870168538989313837L;
+    private ServiceRunnableImplementation serviceRunnableImplementation = null;
+
+    public EightQueensProblemService() {
+        super();
+        this.setId("8QueensProblemService");
+        this.setName("8QueensProblemService");
+
+        // Creating the thread executing the Service code
+        serviceRunnableImplementation = new ServiceRunnableImplementation();
     }
+        
+    @Override
+    public ServiceRunnableImplementation getServiceRunnable() {
+        return this.serviceRunnableImplementation;
+    }
+
+    public class ServiceRunnableImplementation extends ServiceRunnable {
+
+        public ServiceRunnableImplementation() {}
+
+        @Override
+        public void run() {}
+    }
+}
+```
 
 _Listing 4: a basic Service_
 
 We will now now add some methods to **ServiceRunnableImplementation** used to solve the 8-queens-puzzle - see listing 5. No explanation will be provided on the solving code as it is out of the tutorial's scope. However, the code is easy to understand. The reference code is class **it.unipr.ce.dsg.examples.migration.EightQueensProblemService**.
 
-    public class ServiceRunnableImplementation extends ServiceRunnable {
-        
-        public ServiceRunnableImplementation() {}
-        
-        private void clearBoard(byte[][] board) {
-            for (int i = 0; i < 8; i ++) {
-                for (int j = 0; j < 8; j++)
-                    board[i][j] = 0;
-                }
-            }
-            
-        private boolean isSolution(byte[][] board) {
-            int rowSum = 0, colSum = 0;
-            for (int i = 0; i < 8; i++) {
-                for (int j = 0;  j < 8; j++) {
-                    rowSum += board[i][j];
-                    colSum += board[j][i];
-                    if (i == 0 || j == 0)
-                        if ( !checkDiagonal1(board, i, j) )
-                            return false;
-                    if (i == 0 || j == 8-1)
-                        if ( !checkDiagonal2(board, i, j) )
-                            return false;
-                }
-                if (rowSum > 1 || colSum > 1)
-                    return false;
-                rowSum = 0;
-                colSum = 0;
-            }
-            return true;
-        }
-        
-        private boolean checkDiagonal1(byte[][] board, int row, int col) {
-            int sum = 0, i = row, j = col;
-            while (i < 8 && j < 8)
-                sum += board[i++][j++];
-            return sum <= 1;
-        }
-        
-        private boolean checkDiagonal2(byte[][] board, int row, int col) {
-            int sum = 0, i = row, j = col;
-            while (i < 8 && j >=0)
-                sum += board[i++][j--];
-            return sum <= 1;
-        }
-        
-        private void printBoard(byte[][] board) {
-            for (int i = 0; i < 8; i++) {
-                StringBuilder row = new StringBuilder();
-                for (int j = 0;  j < 8; j++) {
-                    row.append(board[i][j]);
-                    if (j < 7) row.append(" ");
-                }
-                System.out.println(row.toString());
-            }
-            System.out.println("\n");
-        }
-        
-        private void setAndCheckBoard(byte[][] board, int... cols) {
-            clearBoard(board);
-            for (int i = 0; i < 8; i++)
-            board[i][cols[i]] = 1;
-            if (isSolution(board)) {
-                byte[][] solution = new byte[8][8];
-                for (int i = 0; i < solution.length; i++)
-                    for (int j = 0; j < solution[i].length; j++)
-                        solution[i][j] = board[i][j];
-                    solutions.add(solution);
-                    System.out.println("Found " + solutions.size() + " solutions");
+```java
+public class ServiceRunnableImplementation extends ServiceRunnable {
+
+    public ServiceRunnableImplementation() {}
+
+    private void clearBoard(byte[][] board) {
+        for (int i = 0; i < 8; i ++) {
+            for (int j = 0; j < 8; j++)
+                board[i][j] = 0;
             }
         }
-        
-        @Override
-        public void run() {}
+
+    private boolean isSolution(byte[][] board) {
+        int rowSum = 0, colSum = 0;
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0;  j < 8; j++) {
+                rowSum += board[i][j];
+                colSum += board[j][i];
+                if (i == 0 || j == 0)
+                    if ( !checkDiagonal1(board, i, j) )
+                        return false;
+                if (i == 0 || j == 8-1)
+                    if ( !checkDiagonal2(board, i, j) )
+                        return false;
+            }
+            if (rowSum > 1 || colSum > 1)
+                return false;
+            rowSum = 0;
+            colSum = 0;
+        }
+        return true;
     }
+
+    private boolean checkDiagonal1(byte[][] board, int row, int col) {
+        int sum = 0, i = row, j = col;
+        while (i < 8 && j < 8)
+            sum += board[i++][j++];
+        return sum <= 1;
+    }
+
+    private boolean checkDiagonal2(byte[][] board, int row, int col) {
+        int sum = 0, i = row, j = col;
+        while (i < 8 && j >=0)
+            sum += board[i++][j--];
+        return sum <= 1;
+    }
+
+    private void printBoard(byte[][] board) {
+        for (int i = 0; i < 8; i++) {
+            StringBuilder row = new StringBuilder();
+            for (int j = 0;  j < 8; j++) {
+                row.append(board[i][j]);
+                if (j < 7) row.append(" ");
+            }
+            System.out.println(row.toString());
+        }
+        System.out.println("\n");
+    }
+
+    private void setAndCheckBoard(byte[][] board, int... cols) {
+        clearBoard(board);
+        for (int i = 0; i < 8; i++)
+        board[i][cols[i]] = 1;
+        if (isSolution(board)) {
+            byte[][] solution = new byte[8][8];
+            for (int i = 0; i < solution.length; i++)
+                for (int j = 0; j < solution[i].length; j++)
+                    solution[i][j] = board[i][j];
+                solutions.add(solution);
+                System.out.println("Found " + solutions.size() + " solutions");
+        }
+    }
+
+    @Override
+    public void run() {}
+}
+```
 
 _Listing 5: adding 8-queens-puzzle solving methods to the Service_
 
@@ -238,86 +248,90 @@ Now we will discuss the most important part: the _run_ method implementation - s
 
 Also, notice the _synchronized_ block. You must include such a block to allow execution suspension. Its condition is managed by suspend and resume methods provided by **Service** class. You just need to add such a block where the execution can be suspended without editing it. The _isSuspended_ method returns the value of a boolean **Service** attribute. The _suspend_ method sets such a value to _true_, causing the execution of the _wait_ method. The _resume_ method sets the value to _false_ and checks if migration occurred. If not, it just calls _notify_ method to wake up the sleeping thread, otherwise it creates a new thread and passes the deserialized object as a parameter as previously described. Such details are completely transparent to the programmer, who just has to add the _synchronized_ method and call _suspend_ and _resume_ when needed.
 
-    public class ServiceRunnableImplementation extends ServiceRunnable {
-        private static final long serialVersionUID = -5783852062897237050L;
-        byte[][] board = new byte[8][8];		
-        private ArrayList<byte[][]> solutions = new ArrayList<>();
-        
-        // Iteration indexes are defined out of the blocks so they can be serialized and restored
-        int i1 = 0, j1 = 0, k1 = 0, l1 = 0, m1 = 0, n1 = 0, o1 = 0, p1 = 0;
-        
-        @Override
-        public void run() {
-        
-            while(i1 < 7) {
-                while(j1 < 8) {
-                    while(k1 < 8) {
-                        while(l1 < 8) {
-                            while(m1 < 8) {
-                                while(n1 < 8) {
-                                    while(o1 < 8) {
-                                        while(p1 < 8) {
-                                            setAndCheckBoard(board, new int[]{i1, j1, k1, l1, m1, n1, o1, p1});
-                                            p1++;
-                                            				
-                                            synchronized (this) {
-                                                while (isSuspended()) {
-                                                    try {
-                                                        wait();
-                                                    } catch (InterruptedException e) { e.printStackTrace(); }
-                                                }
+```java
+public class ServiceRunnableImplementation extends ServiceRunnable {
+    private static final long serialVersionUID = -5783852062897237050L;
+    byte[][] board = new byte[8][8];		
+    private ArrayList<byte[][]> solutions = new ArrayList<>();
+
+    // Iteration indexes are defined out of the blocks so they can be serialized and restored
+    int i1 = 0, j1 = 0, k1 = 0, l1 = 0, m1 = 0, n1 = 0, o1 = 0, p1 = 0;
+ 
+    @Override
+    public void run() {
+
+        while(i1 < 7) {
+            while(j1 < 8) {
+                while(k1 < 8) {
+                    while(l1 < 8) {
+                        while(m1 < 8) {
+                            while(n1 < 8) {
+                                while(o1 < 8) {
+                                    while(p1 < 8) {
+                                        setAndCheckBoard(board, new int[]{i1, j1, k1, l1, m1, n1, o1, p1});
+                                        p1++;
+
+                                        synchronized (this) {
+                                            while (isSuspended()) {
+                                                try {
+                                                    wait();
+                                                } catch (InterruptedException e) { e.printStackTrace(); }
                                             }
-                                            					
                                         }
-                                        o1++; p1 = 0;
+				
                                     }
-                                    n1++; o1 = 0; p1 = 0;
+                                    o1++; p1 = 0;
                                 }
-                                m1++; n1 = 0; o1 = 0; p1 = 0;
+                                n1++; o1 = 0; p1 = 0;
                             }
-                            l1++; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
+                            m1++; n1 = 0; o1 = 0; p1 = 0;
                         }
-                        k1++; l1 = 0; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
+                        l1++; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
                     }
-                    j1++; k1 = 0; l1 = 0; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
+                    k1++; l1 = 0; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
                 }
-                i1++; j1 = 0; k1 = 0; l1 = 0; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
+                j1++; k1 = 0; l1 = 0; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
             }
-            
-            System.out.println("Found " + solutions.size() + " solutions");
-            for(int solutionIndex = 0; solutionIndex < solutions.size(); solutionIndex++) {
-                System.out.println("Solution " + (solutionIndex + 1));
-                printBoard(solutions.get(solutionIndex));
-            }
+            i1++; j1 = 0; k1 = 0; l1 = 0; m1 = 0; n1 = 0; o1 = 0; p1 = 0;
+        }
+
+        System.out.println("Found " + solutions.size() + " solutions");
+        for(int solutionIndex = 0; solutionIndex < solutions.size(); solutionIndex++) {
+            System.out.println("Solution " + (solutionIndex + 1));
+            printBoard(solutions.get(solutionIndex));
         }
     }
+}
+```
 
 _Listing 6: the Service's run method_
 
 As we did for the **FM**, we need to define the **Service** info file which will be used by the **NAM** node to retrieve all information about it. Create a XML file whose name is the name of the class: **EightQueensProblemService.xml**, and place it in the repository folder. Set the complete main class name to match the package name you specified when creating the class - see listing 7.
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <lib>
-        <info>
-            <!-- Library id -->
-            <id>EightQueensProblemService</id>
-            
-            <!-- Library version -->
-            <version>1.0</version>
-            
-            <!-- Library type -->
-            <type>SERVICE</type>
-            
-            <!-- Complete name of the library's main class -->
-            <main>it.unipr.ce.dsg.examples.migration.EightQueensProblemService</main>
-        </info>
-        
-        <!-- Functional Module to which the service has to be added -->
-        <functional_module>
-            <functional_module_version>1.0</functional_module_version>
-            <functional_module_id>TestFunctionalModule</functional_module_id>
-        </functional_module>
-    </lib>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<lib>
+    <info>
+        <!-- Library id -->
+        <id>EightQueensProblemService</id>
+
+        <!-- Library version -->
+        <version>1.0</version>
+
+        <!-- Library type -->
+        <type>SERVICE</type>
+
+        <!-- Complete name of the library's main class -->
+        <main>it.unipr.ce.dsg.examples.migration.EightQueensProblemService</main>
+    </info>
+
+    <!-- Functional Module to which the service has to be added -->
+    <functional_module>
+        <functional_module_version>1.0</functional_module_version>
+        <functional_module_id>TestFunctionalModule</functional_module_id>
+    </functional_module>
+</lib>
+```
 
 _Listing 7: the Service info file_
 
@@ -325,81 +339,85 @@ Now export the **Service** as a jar, name it **EightQueensProblemService.jar** a
 
 Let's go back to **MyNam** class. Such a class will act as a server node. We have to implement the _init_ method to test migration. Before doing it, we will create the client. Create a new class as a copy of **MyNam** - see listing 8. Do not add the _init_ method, instead display its contact information by printing the **MccNamPeer**'s descriptor.
 
-    public class MyNamClient extends NetworkedAutonomicMachine {
-        private MccNamPeer peer;
-        public MyNamClient(String migrationStorePath, String pathConfig) {
-            super(migrationStorePath, Platform.DESKTOP);
-            
-            // Random key
-            Key key = new Key((new Random().nextInt()) + “");
-            
-            Random ran = new Random();
-            
-            // Random port
-            int port = 1024 + ran.nextInt(9999 - 1024);
-            
-            // Setting the id of the nam for logging purposes
-            this.setId("MyNamClient");
-            
-            setPeer(new MccNamPeer(pathConfig, key.toString(), key.toString(), port, this));
-            
-            // Printing the peer’s descriptor
-            System.out.println(getPeer().getPeerDescriptor());
-        }
-        
-        public MccNamPeer getPeer() {
-            return peer;
-        }
-        
-        public void setPeer(MccNamPeer peer) {
-            this.peer = peer;
-        }
-        
-        public static void main(String[] args) {
-            if (args.length != 2) {
-                System.out.println("Provide 2 params, the config file path and where to store received items");
-            } else {
-                S2PMigrationTestNam s2PMigrationTestNam = new S2PMigrationTestNam(args[1], args[0]);
-            }
+```java
+public class MyNamClient extends NetworkedAutonomicMachine {
+    private MccNamPeer peer;
+    public MyNamClient(String migrationStorePath, String pathConfig) {
+        super(migrationStorePath, Platform.DESKTOP);
+
+        // Random key
+        Key key = new Key((new Random().nextInt()) + “");
+
+        Random ran = new Random();
+
+        // Random port
+        int port = 1024 + ran.nextInt(9999 - 1024);
+
+        // Setting the id of the nam for logging purposes
+        this.setId("MyNamClient");
+
+        setPeer(new MccNamPeer(pathConfig, key.toString(), key.toString(), port, this));
+
+        // Printing the peer’s descriptor
+        System.out.println(getPeer().getPeerDescriptor());
+    }
+
+    public MccNamPeer getPeer() {
+        return peer;
+    }
+
+    public void setPeer(MccNamPeer peer) {
+        this.peer = peer;
+    }
+
+    public static void main(String[] args) {
+        if (args.length != 2) {
+            System.out.println("Provide 2 params, the config file path and where to store received items");
+        } else {
+            S2PMigrationTestNam s2PMigrationTestNam = new S2PMigrationTestNam(args[1], args[0]);
         }
     }
+}
+```
 
 _Listing 8: the client NAM peer_
 
 Now edit **MyNam**'s _init_ method so that it asks for the contact address of a client peer. Then it starts executing our **Service** and, after some time, it suspends it and calls _migrateService_ method to send dependencies, code and execution state to the client - see listing 9.
 
-    private void init() {
-        System.out.print("Enter contact address: ");
-        Scanner scanner = new Scanner(new InputStreamReader(System.in));
-        String ca = scanner.nextLine().trim();
-        String sId = "EightQueensProblemService";
-        
-        // Creating the bound FM object
-        MyFunctionalModule mfm = new MyFunctionalModule(this);
-        
-        // Creating the Service
-        Service s = new EightQueensProblemService();
-        
-        // Binding the Service to the FM
-        s.setFunctionalModule(mfm);
-        
-        // Starting the Service execution
-        s.getServiceRunnable().start();
-        
-        // Letting the Service execute for some time
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) { e.printStackTrace(); }
-        
-        // Saving the Service execution state
-        s.getServiceRunnable().saveState();
-        
-        // Suspending execution
-        s.getServiceRunnable().suspend();
-        
-        // Starting MIGRATION mobility action
-        peer.migrateService(ca, sId, Platform.DESKTOP, Action.MIGRATE, s, MigrationSubject.SERVICE, "1.0", EncryptionAlgorithm.AES_CBC);
-    }
+```java
+private void init() {
+    System.out.print("Enter contact address: ");
+    Scanner scanner = new Scanner(new InputStreamReader(System.in));
+    String ca = scanner.nextLine().trim();
+    String sId = "EightQueensProblemService";
+
+    // Creating the bound FM object
+    MyFunctionalModule mfm = new MyFunctionalModule(this);
+
+    // Creating the Service
+    Service s = new EightQueensProblemService();
+
+    // Binding the Service to the FM
+    s.setFunctionalModule(mfm);
+
+    // Starting the Service execution
+    s.getServiceRunnable().start();
+
+    // Letting the Service execute for some time
+    try {
+        Thread.sleep(1000);
+    } catch (InterruptedException e) { e.printStackTrace(); }
+
+    // Saving the Service execution state
+    s.getServiceRunnable().saveState();
+
+    // Suspending execution
+    s.getServiceRunnable().suspend();
+
+    // Starting MIGRATION mobility action
+    peer.migrateService(ca, sId, Platform.DESKTOP, Action.MIGRATE, s, MigrationSubject.SERVICE, "1.0", EncryptionAlgorithm.AES_CBC);
+}
+```
 
 _Listing 9: the init method_
 
@@ -435,52 +453,56 @@ To run the demonstration you can use ant: 
 
 In the following are 2 examples of ant files for the server and client respectively.
 
-    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-    <project basedir="." default="build" name="nam4j">
-        <property environment="env"/>
-        <property name="debuglevel" value="source,lines,vars"/>
-        <property name="target" value="1.7"/>
-        <property name="source" value="1.7"/>
-        <path id="classpath">
-            <pathelement location="lib/sip2peer/sip.jar"/>
-            <pathelement location="lib/sip2peer/server.jar"/>
-            <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
-            <pathelement location="lib/gson.jar"/>
-            <pathelement location="lib/nam4j.jar"/>
-            <pathelement location="lib/server.jar"/>
-            <pathelement location="repository/MyFunctionalModule.jar"/>
-            <pathelement location="repository/EightQueensProblemService.jar"/>
-        </path>
-        <target name="run">
-            <java classname="it.unipr.ce.dsg.examples.mobility.MyNam" failonerror="true" fork="yes">
-                <arg line="config/peer.cfg repository/"/>
-                <classpath refid="classpath"/>
-            </java>
-        </target>
-    </project>
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project basedir="." default="build" name="nam4j">
+    <property environment="env"/>
+    <property name="debuglevel" value="source,lines,vars"/>
+    <property name="target" value="1.7"/>
+    <property name="source" value="1.7"/>
+    <path id="classpath">
+        <pathelement location="lib/sip2peer/sip.jar"/>
+        <pathelement location="lib/sip2peer/server.jar"/>
+        <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
+        <pathelement location="lib/gson.jar"/>
+        <pathelement location="lib/nam4j.jar"/>
+        <pathelement location="lib/server.jar"/>
+        <pathelement location="repository/MyFunctionalModule.jar"/>
+        <pathelement location="repository/EightQueensProblemService.jar"/>
+    </path>
+    <target name="run">
+        <java classname="it.unipr.ce.dsg.examples.mobility.MyNam" failonerror="true" fork="yes">
+            <arg line="config/peer.cfg repository/"/>
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+</project>
+```
 
 _Listing 10: a sample ant build.xml file for the server NAM_
 
-    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-    <project basedir="." default="build" name="nam4j">
-        <property environment="env"/>
-        <property name="debuglevel" value="source,lines,vars"/>
-        <property name="target" value="1.7"/>
-        <property name="source" value="1.7"/>
-        <path id="classpath">
-            <pathelement location="lib/sip2peer/sip.jar"/>
-            <pathelement location="lib/sip2peer/server.jar"/>
-            <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
-            <pathelement location="lib/gson.jar"/>
-            <pathelement location="lib/nam4j.jar"/>
-            <pathelement location="lib/client.jar"/>
-        </path>
-        <target name="run">
-            <java classname="it.unipr.ce.dsg.examples.mobility.MyNamClient" failonerror="true" fork="yes">
-                <arg line="config/peer.cfg repository/"/>
-                <classpath refid="classpath"/>
-            </java>
-        </target>
-    </project>
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project basedir="." default="build" name="nam4j">
+    <property environment="env"/>
+    <property name="debuglevel" value="source,lines,vars"/>
+    <property name="target" value="1.7"/>
+    <property name="source" value="1.7"/>
+    <path id="classpath">
+        <pathelement location="lib/sip2peer/sip.jar"/>
+        <pathelement location="lib/sip2peer/server.jar"/>
+        <pathelement location="lib/sip2peer/sip2peer-1.1.jar"/>
+        <pathelement location="lib/gson.jar"/>
+        <pathelement location="lib/nam4j.jar"/>
+        <pathelement location="lib/client.jar"/>
+    </path>
+    <target name="run">
+        <java classname="it.unipr.ce.dsg.examples.mobility.MyNamClient" failonerror="true" fork="yes">
+            <arg line="config/peer.cfg repository/"/>
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+</project>
+```
 
 _Listing 11: a sample ant build.xml file for the client NAM_
