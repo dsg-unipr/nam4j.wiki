@@ -47,13 +47,15 @@ NAM4J supports state migration through serialization. Both **FunctionalModule** 
 
 For example, when a peer wants to start the execution of a Service, ServiceRunnable’s start method is called. If after some time the peer wants to migrate the execution to another peer, it calls ServiceRunnable’s saveState and suspend methods. Then all necessary items are migrated with the state.
 
-    Service s = new MyService();
-    MyFunctionalModule fm = new MyFunctionalModule(myNam); // FM to which the Service has to be bound
-    s.setFunctionalModule(fm);
-    s.getServiceRunnable().start();
-    // . . .
-    s.getServiceRunnable().saveState();
-    s.getServiceRunnable().suspend();
+```java
+Service s = new MyService();
+MyFunctionalModule fm = new MyFunctionalModule(myNam); // FM to which the Service has to be bound
+s.setFunctionalModule(fm);
+s.getServiceRunnable().start();
+// . . .
+s.getServiceRunnable().saveState();
+s.getServiceRunnable().suspend();
+```
 
 _Listing 1: Service execution starting and suspension_
 
@@ -61,69 +63,73 @@ The receiving peer adds all items to the class path, binds the Service to the pr
 
 Check tutorial 1 for a detailed explanation on how to develop FMs, Services and leverage NAM4J's MCC support through code and state offloading.
 
-    Service s = (Service) deserializedState;
-    SAXHandler infoFmHandler = MobilityUtils.parseXMLFile(functionalModuleId, this.nam);
-    String fmCompleteMainClassName = infoFmHandler.getLibraryInformation().getMainClass();
-    							
-    FunctionalModule fm = MobilityUtils.addServiceToFm(s, functionalModuleId, this.nam, fmCompleteMainClassName);
-    s.setFunctionalModule(fm);
-    
-    // Resuming the service execution
-    s.getServiceRunnable().restoreState();
-    s.getServiceRunnable().resume();
+```java
+Service s = (Service) deserializedState;
+SAXHandler infoFmHandler = MobilityUtils.parseXMLFile(functionalModuleId, this.nam);
+String fmCompleteMainClassName = infoFmHandler.getLibraryInformation().getMainClass();
+
+FunctionalModule fm = MobilityUtils.addServiceToFm(s, functionalModuleId, this.nam, fmCompleteMainClassName);
+s.setFunctionalModule(fm);
+
+// Resuming the service execution
+s.getServiceRunnable().restoreState();
+s.getServiceRunnable().resume();
+```java
 
 _Listing 2: Resuming a Service execution_
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <lib>
-    	<info>
-    		<!-- Library id -->
-    		<id>TextParserService</id>
-    		
-    		<!-- Library version -->
-    		<version>1.0</version>
-    		
-    		<!-- Library type -->
-    		<type>SERVICE</type>
-    		
-    		<!-- Complete name of the library's main class -->
-    		<main>it.unipr.ce.dsg.examples.migration.TextParserService</main>
-    	</info>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<lib>
+    <info>
+        <!-- Library id -->
+        <id>TextParserService</id>
+
+        <!-- Library version -->
+        <version>1.0</version>
+
+        <!-- Library type -->
+        <type>SERVICE</type>
+
+        <!-- Complete name of the library's main class -->
+        <main>it.unipr.ce.dsg.examples.migration.TextParserService</main>
+    </info>
     	
-    	<!-- Functional Module to which the service has to be added -->
-    	<functional_module>
-    		<functional_module_version>1.0</functional_module_version>
-    		<functional_module_id>TestFunctionalModule</functional_module_id>
-    	</functional_module>
-    	
-    	<!-- List of dependencies - add a <dependency> element for each one -->
-    	<dependency>
-    		<dependency_type>LIB</dependency_type>
-    		<dependency_version>1.7.1</dependency_version>
-    		<dependency_id>gson</dependency_id>
-    	</dependency>
-    	<dependency>
-    		<dependency_type>FM</dependency_type>
-    		<dependency_version>1.0</dependency_version>
-    		<dependency_id>MyFunctionalModule</dependency_id>
-    	</dependency>
-    	
-    	<!-- List of files representing resources that have to be migrated - add a <file> element for each one -->
-    	<file>
-    	    <file_id>romeo_and_juliet.txt</file_id>
-    	</file>
-    	
-    	<!-- Minimum requirements -->
-    	<requirements>
-    		<cores>1</cores>
-    		<clock>300</clock>
-    		<ram>50</ram>
-    		<storage>1</storage>
-    		<network>false</network>
-    		<location>false</location>
-    		<camera>false</camera>
-    	</requirements>
-    </lib>
+    <!-- Functional Module to which the service has to be added -->
+    <functional_module>
+        <functional_module_version>1.0</functional_module_version>
+        <functional_module_id>TestFunctionalModule</functional_module_id>
+    </functional_module>
+
+    <!-- List of dependencies - add a <dependency> element for each one -->
+    <dependency>
+        <dependency_type>LIB</dependency_type>
+        <dependency_version>1.7.1</dependency_version>
+        <dependency_id>gson</dependency_id>
+    </dependency>
+    <dependency>
+        <dependency_type>FM</dependency_type>
+        <dependency_version>1.0</dependency_version>
+        <dependency_id>MyFunctionalModule</dependency_id>
+    </dependency>
+
+    <!-- List of files representing resources that have to be migrated - add a <file> element for each one -->
+    <file>
+        <file_id>romeo_and_juliet.txt</file_id>
+    </file>
+
+    <!-- Minimum requirements -->
+    <requirements>
+        <cores>1</cores>
+        <clock>300</clock>
+        <ram>50</ram>
+        <storage>1</storage>
+        <network>false</network>
+        <location>false</location>
+        <camera>false</camera>
+    </requirements>
+</lib>
+```
 
 _Listing 3: example of a XML info file_
 
