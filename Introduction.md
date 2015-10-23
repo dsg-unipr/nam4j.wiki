@@ -49,10 +49,15 @@ For example, when a peer wants to start the execution of a Service, ServiceRunna
 
 ```java
 Service s = new MyService();
-MyFunctionalModule fm = new MyFunctionalModule(myNam); // FM to which the Service has to be bound
+
+// FM to which the Service has to be bound
+MyFunctionalModule fm = new MyFunctionalModule(myNam);
+
 s.setFunctionalModule(fm);
 s.getServiceRunnable().start();
-// . . .
+
+// Some code...
+
 s.getServiceRunnable().saveState();
 s.getServiceRunnable().suspend();
 ```
@@ -74,7 +79,7 @@ s.setFunctionalModule(fm);
 // Resuming the service execution
 s.getServiceRunnable().restoreState();
 s.getServiceRunnable().resume();
-```java
+```
 
 _Listing 2: Resuming a Service execution_
 
