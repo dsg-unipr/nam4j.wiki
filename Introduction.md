@@ -21,9 +21,13 @@ In order for migration to work properly, each FM and Service has to be described
 The XML file root element is lib and includes the following children.
 
 1. info contains general information regarding the item
+
    * **id** represents the unique identifier of the item and it must be equal to the item file name and XML file with no extension (i.e., an item having id TextParserService is a file called TextParserService.jar and the XML file is TextParserService.xml); 
+
    * **version** is the version of the item (peers can request specific versions of item); 
+
    * **type** is either FM or SERVICE and is used by the library to manage it upon receiving (e.g., Services are bound to a Functional Module, so the system will try to perform such a binding before starting a Service execution); 
+
    * **main** is the main class of the item and the client will call its constructor when receiving the item
 
 2. **functional_module** is an element that must be added only to XML files describing Services. Such an element describes the version and the identifier of the Functional Module to which the Service is bound. 
@@ -33,12 +37,19 @@ The XML file root element is lib and includes the following children.
 4. **file** is the name of a file required for the execution. In the example is the text file that will be parsed by the Service. Add a file element to the XML file for each required file.
 
 5. **requirements** is the list of minimum system specifications necessary for the execution. 
+
    * **cores** is the number of processing units 
+
    * **clock** is the minimum processor clock 
+
    * **ram** is the minimum required memory 
+
    * **storage** is the minimum required storage space 
+
    * **network** is set to true if the item requires network access, false otherwise 
+
    * **location** is set to true if the item requires location info (i.e., it requires the availability of a location sensor), false otherwise 
+
    * **camera** is set to true if the item requires the availability of a camera, false otherwise
 
 You can add your own requirements and edit i**t.unipr.ce.dsg.nam4j.impl.mobility.xmlparser.SAXHandler** class, which parses the XML file, and **it.unipr.ce.dsg.nam4j.impl.mobility.utils.MobilityUtils.decideWhetherToAcceptMobilityRequest()** method which checks for minimum requirements availability.
