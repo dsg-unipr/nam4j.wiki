@@ -1,8 +1,10 @@
-For examples on how to code using NAM4J you can refer to **it.unipr.ce.dsg.examples.migration** package. This tutorial describes how to create a NAM and add a very simple FM and Service whose code is included in such a package.
+For examples on how to code using NAM4J please refer to **it.unipr.ce.dsg.examples.migration** package.
+
+This tutorial describes how to create a **NAM** node, add a very simple **functional module** (FM) and bind a **Service** to the latter - the code is included in **it.unipr.ce.dsg.examples.migration** package.
 
 Start by creating a new Java project, copy nam4j jar to the lib directory and add it to the class path.
 
-Create a new class which extends **NetworkedAutonomicMachine**. **NAM** nodes use **[Sip2Peer](http://dsg.ce.unipr.it/?q=node/41)** library to manage communication. To this purpose, the constructor of the class defines an object of a Sip2Peer peer provided by nam4j through **MccNamPeer** class which extends the abstract **NamPeer** class which extends the abstract Sip2Peer Peer class. While **NamPeer** class provides general-purpose methods and attributes to manage the presence of the peer in a network, **MccNamPeer** extends it by adding features necessary to MCC applications, so you must extend the latter. **Sip2Peer** **Peer** class requires a unique key to identify the node in a network and a port to listen for incoming messages. Add code in your class' constructor to randomly generate such variables.
+Start by creating a new class extending **NetworkedAutonomicMachine**. **NAM** nodes use **[Sip2Peer](http://dsg.ce.unipr.it/?q=node/41)** library to manage communication. To this purpose, the constructor of the class defines an object of a **Sip2Peer** peer provided by NAM4J through **MccNamPeer** class which extends the abstract **NamPeer** class. The latter also extends the abstract **Sip2Peer** **Peer** class. While **NamPeer** class provides general-purpose methods and attributes to manage the presence of the peer in a network, **MccNamPeer** extends it by adding features necessary to MCC applications, so you have to extend the latter. **Sip2Peer** **Peer** class requires a unique _key_ to identify the node in a network and a _port_ to listen for incoming messages. You will add proper code in your class' constructor to randomly generate such variables as described in listing 1.
 
 ```java
 public class MyNam extends NetworkedAutonomicMachine {
