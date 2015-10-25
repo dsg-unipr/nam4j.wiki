@@ -8,7 +8,9 @@ Start by creating a new class extending **NetworkedAutonomicMachine**. **NAM** n
 
 ```java
 public class MyNam extends NetworkedAutonomicMachine {
+
     private MccNamPeer peer;
+
     public MyNam(String migrationStorePath, String pathConfig) {
         super(migrationStorePath, Platform.DESKTOP);
 
